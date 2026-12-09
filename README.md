@@ -1,33 +1,55 @@
-# vr_tests: Oil Markets VR
+# vr_tests: Oil Ride VR
 
-A WebXR / phone-headset scene that shows crude oil prices and major oil company stocks in VR.
-It is built with [A-Frame](https://aframe.io) and made for Cardboard-style phone masks on Android.
+Ride through the crude oil price chart in a phone headset. Built with [A-Frame](https://aframe.io) for
+Cardboard-style phone masks on Android.
 
-## What you see
+## What it is
 
-- **In front of you:** one chart per ticker in two rows: WTI and Brent crude futures, ExxonMobil, Chevron,
-  Shell, BP, TotalEnergies and ConocoPhillips. Each chart shows the last price, % change, high, low and volatility.
-- **Look down:** time-range buttons (1M, 3M, 6M, 1Y).
-- **Turn around:** 3D bars comparing the % change of every ticker over the selected range.
-- **Select by looking:** stare at a chart or button for about 1.2 s (the ring shrinks), or tap the screen
-  or your mask's button. Selecting a chart brings it closer; select it again to put it back.
+Time runs forward and price is height. You travel **along the closing-price line**, so rallies lift you
+and sell-offs drop you. Around you:
+
+- **Left:** a 3D candlestick for each day (open, high, low, close).
+- **Right, near the floor:** daily volume.
+- **Gates** at each month start, with a price ruler on both posts and faint price-level rails along the walls.
+- **Tags** over the biggest daily moves, and a "LATEST" banner at the end of the ride.
+
+**Look down** for the dashboard: date, price, daily change, change since the start, and buttons.
+
+| Button | Does |
+|---|---|
+| ⏮ | Restart the ride |
+| ▶ / ❚❚ | Play / pause |
+| 5d/s | Speed in trading days per second (2, 5, 10, 20) |
+| 1Y | Range: 3M, 6M, 1Y, 2Y |
+| VIEW / RIDE | Stand beside the whole chart and watch a white marker ride it, or go back to riding |
+
+To press a button, stare at it for about 1.2 s (the ring shrinks), or tap the screen or your mask's button.
+
+## Data: which oil price
+
+Brokers' non-expiry ("cash" or rolling) oil CFDs have no free public price feed. They are priced from
+the nearest futures contracts, so the closest free series is the **continuous front-month WTI future**
+(`CL=F` on Yahoo Finance), which rolls to the next contract automatically. That is what this uses.
+Its price can jump a little on roll days, where your broker's CFD may be smoothed.
+
+To use Brent instead, set `SYMBOL = "BZ=F"` and `NAME = "Brent Crude Oil"` in
+`scripts/fetch_oil_data.py`.
+
+`data/oil.json` holds two years of daily open, high, low, close and volume. The **Update oil data**
+GitHub Action writes it. It runs when the script or workflow changes, on demand (Actions tab → Run
+workflow), and on weekdays after the US close. Scheduled runs only happen on the default branch.
+Until the data exists, the page shows random **demo data**, labelled in red in the scene.
 
 ## Use it on an Android phone
 
-1. Open the site (see *Hosting*) in Chrome.
+1. Open the site in Chrome (see *Hosting*).
 2. Tap **Put in headset (Cardboard mode)**. The page goes fullscreen and landscape, in split-screen stereo.
-3. Put the phone in the mask. To leave, take it out and use the back gesture.
+3. Put the phone in the mask, look down and stare at ▶.
+4. To leave, take the phone out and use the back gesture.
 
 **WebXR VR** shows only when the browser supports immersive VR. Cardboard mode works in any phone browser.
 
-## Data
-
-`data/oil.json` holds one year of daily closes. `scripts/fetch_oil_data.py` writes it from Yahoo Finance
-using only the Python standard library. The **Update oil data** GitHub Action runs that script and commits
-the result. It runs when the script or workflow changes, on demand (Actions tab → Run workflow), and on
-weekdays after the US close. Scheduled runs only happen on the default branch.
-
-Until real data exists, the page shows random **demo data**, clearly labelled in the scene.
+The ride moves you up and down. If it feels uncomfortable, lower the speed, or use VIEW.
 
 ## Hosting (GitHub Pages)
 
