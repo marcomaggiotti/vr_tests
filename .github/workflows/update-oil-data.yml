@@ -1,0 +1,43 @@
+name: Update oil data
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/fetch_oil_data.py
+      - .github/workflows/update-oil-data.yml
+  schedule:
+    # Weekdays after the US market close. Scheduled runs only fire on the default branch.
+    - cron: "17 22 * * 1-5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-oil-data-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch prices
+        run: python3 scripts/fetch_oil_data.py
+
+      - name: Commit data if it changed
+        run: |
+          git add data/oil.json
+          if git diff --cached --quiet; then
+            echo "No change in data."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update oil price data"
+          git push
