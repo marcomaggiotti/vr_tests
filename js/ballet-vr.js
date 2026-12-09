@@ -684,6 +684,13 @@
 
   // ================================================================ component
 
+  // Shared with the Ballet Class scene (js/ballet-class.js).
+  window.BalletKit = {
+    BEAT: BEAT, FONT: FONT, UI_FONT: UI_FONT, JOINTS: JOINTS, STAND: STAND, ARMS: ARMS, LEGS: LEGS,
+    MOVES: MOVES, P: P, keys: keys, ease: ease, sampleMove: sampleMove, makeDancer: makeDancer,
+    applyPose: applyPose, buildTheatre: buildTheatre, Music: Music, canvasPlane: canvasPlane, pill: pill
+  };
+
   var CAST = [
     { role: 'prima', female: true, skin: 0xe8c4a8, costume: 0xf4f1ff, legs: 0xf1d4cc, hair: 0x2b1a12, tutu: 0xffffff, shoes: 0xf3c9c0 },
     { role: 'premier', female: false, skin: 0xb07a55, costume: 0x1b2a6b, legs: 0xf2f2f2, hair: 0x1a120c, shoes: 0xeeeeee, scale: 1.06 },

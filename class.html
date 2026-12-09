@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#140a0e">
+  <title>Ballet Class VR</title>
+  <link rel="stylesheet" href="css/vr.css?v=4">
+  <!-- ?v= makes phones fetch the new file after each update instead of a cached older one. -->
+  <script src="js/vr-boot.js?v=4"></script>
+  <script src="vendor/aframe.min.js?v=1.8.0"></script>
+  <script src="js/vr-common.js?v=4"></script>
+  <script src="js/ballet-vr.js?v=5"></script>
+  <script src="js/ballet-class.js?v=5"></script>
+</head>
+<body>
+  <div id="loading">Preparing the studio…</div>
+  <a id="menu-link" href="index.html">← Menu</a>
+  <div id="help">A guided beginner class. Copy the dancer in front of you (she faces the same way as you).
+    Clear the space around you and keep a chair nearby for balance. Tap <b>Put in headset</b> to start with voice.</div>
+  <div id="divider"></div>
+  <div id="ui">
+    <button id="btn-cardboard">Put in headset (Cardboard mode)</button>
+    <button id="btn-webxr" class="secondary" hidden>WebXR VR</button>
+  </div>
+
+  <a-scene
+    renderer="antialias: true"
+    background="color: #07050a"
+    vr-mode-ui="enabled: false"
+    cardboard-stereo
+    ballet-class>
+
+    <a-camera position="0 1.6 0" wasd-controls="enabled: false">
+      <!-- Gaze cursor: look at something for 1.2 s (or tap the screen) to click it. -->
+      <a-entity
+        cursor="fuse: true; fuseTimeout: 1200"
+        raycaster="objects: .clickable; far: 30"
+        position="0 0 -1"
+        geometry="primitive: ring; radiusInner: 0.010; radiusOuter: 0.016"
+        material="color: #ffffff; shader: flat; opacity: 0.9; transparent: true"
+        animation__fusing="property: scale; startEvents: fusing; easing: linear; from: 1.6 1.6 1.6; to: 0.4 0.4 0.4; dur: 1200"
+        animation__enter="property: scale; startEvents: mouseenter; to: 1.6 1.6 1.6; dur: 120"
+        animation__leave="property: scale; startEvents: mouseleave; to: 1 1 1; dur: 150"
+        animation__click="property: scale; startEvents: click; to: 1 1 1; dur: 150">
+      </a-entity>
+    </a-camera>
+  </a-scene>
+</body>
+</html>
