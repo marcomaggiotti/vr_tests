@@ -2,81 +2,52 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0f17">
-  <title>Oil Ride VR</title>
-  <script src="vendor/aframe.min.js"></script>
-  <script src="js/oil-vr.js"></script>
+  <title>VR Scenes</title>
   <style>
-    html, body { margin: 0; background: #0b0f17; font-family: system-ui, Roboto, Arial, sans-serif; }
-    #ui {
-      position: fixed; left: 0; right: 0; bottom: 24px; z-index: 10;
-      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; padding: 0 16px;
-    }
-    #ui button {
-      font: 600 17px system-ui, Roboto, Arial, sans-serif; color: #0b0f17; background: #f5a623;
-      border: 0; border-radius: 999px; padding: 14px 22px; box-shadow: 0 4px 18px rgba(0,0,0,.45);
-    }
-    #ui button.secondary { background: #e8eef7; }
-    #ui button[hidden] { display: none; }
-    #help {
-      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 10; color: #c5cfdd; font-size: 14px;
-      line-height: 1.4; text-align: center; text-shadow: 0 1px 3px #000; pointer-events: none;
-    }
-    #divider {
-      position: fixed; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #333;
-      z-index: 10; display: none;
-    }
-    /* We provide our own buttons, so hide A-Frame's built-in enter-VR / fullscreen button. */
-    .a-enter-vr, .a-enter-ar { display: none !important; }
-    body.stereo #divider { display: block; }
-    body.stereo #ui, body.stereo #help { display: none; }
-    #loading {
-      position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
-      color: #e8eef7; background: #0b0f17; font-size: 18px;
-    }
+    html, body { margin: 0; min-height: 100%; background: #0b0f17; color: #e8eef7;
+      font-family: system-ui, Roboto, Arial, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+    h1 { font-size: 28px; margin: 0 0 6px; }
+    p.lead { color: #8a97ab; margin: 0 0 28px; line-height: 1.5; }
+    .cards { display: grid; gap: 16px; }
+    @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
+    a.card { display: block; text-decoration: none; color: inherit; border-radius: 20px; padding: 22px;
+      border: 1px solid rgba(255,255,255,.12); background: #0f1724; }
+    a.card:active { transform: scale(.98); }
+    .card .art { height: 120px; border-radius: 14px; margin-bottom: 16px; }
+    .oil .art { background:
+      linear-gradient(160deg, transparent 55%, rgba(61,220,132,.9) 56%, transparent 58%),
+      linear-gradient(20deg, transparent 50%, rgba(255,92,92,.9) 51%, transparent 53%),
+      radial-gradient(circle at 70% 30%, #2a3b55, #0b0f17); }
+    .ballet .art { background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,236,190,.85), transparent 55%),
+      linear-gradient(90deg, #6d0d17 0 14%, transparent 14% 86%, #6d0d17 86%),
+      linear-gradient(#1a0f18, #3a2414); }
+    .card h2 { margin: 0 0 6px; font-size: 21px; }
+    .card p { margin: 0; color: #8a97ab; line-height: 1.45; font-size: 15px; }
+    .tip { margin-top: 28px; color: #8a97ab; font-size: 14px; line-height: 1.5; }
   </style>
 </head>
 <body>
-  <div id="loading">Loading oil prices…</div>
-  <div id="help">Ride through the oil price chart. Move your phone to look around; look down for the controls and stare at a button for a second to press it.</div>
-  <div id="divider"></div>
-  <div id="ui">
-    <button id="btn-cardboard">Put in headset (Cardboard mode)</button>
-    <button id="btn-webxr" class="secondary" hidden>WebXR VR</button>
-  </div>
-
-  <a-scene
-    renderer="antialias: true"
-    background="color: #0b0f17"
-    fog="type: exponential; color: #0b0f17; density: 0.035"
-    vr-mode-ui="enabled: false"
-    cardboard-stereo
-    oil-ride>
-
-    <a-entity light="type: ambient; intensity: 0.7"></a-entity>
-    <a-entity light="type: directional; intensity: 1.2" position="2 6 3"></a-entity>
-    <a-entity light="type: directional; intensity: 0.5" position="-3 4 -4"></a-entity>
-
-    <a-entity floor-grid></a-entity>
-
-    <!-- The rig carries you along the price line; the camera only turns with your head. -->
-    <a-entity id="rig">
-    <a-camera position="0 0 0" user-height="0" wasd-controls="enabled: false">
-      <!-- Gaze cursor: look at something for 1.2 s (or tap the screen) to click it. -->
-      <a-entity
-        cursor="fuse: true; fuseTimeout: 1200"
-        raycaster="objects: .clickable; far: 30"
-        position="0 0 -1"
-        geometry="primitive: ring; radiusInner: 0.010; radiusOuter: 0.016"
-        material="color: #ffffff; shader: flat; opacity: 0.9; transparent: true"
-        animation__fusing="property: scale; startEvents: fusing; easing: linear; from: 1.6 1.6 1.6; to: 0.4 0.4 0.4; dur: 1200"
-        animation__enter="property: scale; startEvents: mouseenter; to: 1.6 1.6 1.6; dur: 120"
-        animation__leave="property: scale; startEvents: mouseleave; to: 1 1 1; dur: 150"
-        animation__click="property: scale; startEvents: click; to: 1 1 1; dur: 150">
-      </a-entity>
-    </a-camera>
-    </a-entity>
-  </a-scene>
+  <main>
+    <h1>VR Scenes</h1>
+    <p class="lead">For phone headsets. Open a scene, tap <b>Put in headset</b>, then slide the phone into
+      your mask. Stare at a button for a second to press it.</p>
+    <div class="cards">
+      <a class="card oil" href="oil.html">
+        <div class="art"></div>
+        <h2>Oil Ride</h2>
+        <p>Ride along the WTI crude oil price line, with candlesticks, volume and month gates around you.</p>
+      </a>
+      <a class="card ballet" href="ballet.html">
+        <div class="art"></div>
+        <h2>Ballet Theatre</h2>
+        <p>Stand on stage in an opera house while a company of dancers performs a waltz around you.</p>
+      </a>
+    </div>
+    <p class="tip">To leave a scene, take the phone out of the mask and use the back gesture.</p>
+  </main>
 </body>
 </html>

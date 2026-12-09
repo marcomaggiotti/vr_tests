@@ -1,7 +1,32 @@
-# vr_tests: Oil Ride VR
+# vr_tests: VR scenes for phone headsets
 
-Ride through the crude oil price chart in a phone headset. Built with [A-Frame](https://aframe.io) for
-Cardboard-style phone masks on Android.
+Built with [A-Frame](https://aframe.io) for Cardboard-style phone masks on Android. `index.html` is a
+menu with two scenes:
+
+- **Oil Ride** (`oil.html`): ride along the crude oil price chart.
+- **Ballet Theatre** (`ballet.html`): stand on stage in an opera house while dancers perform around you.
+
+## Ballet Theatre
+
+You stand at the centre of the stage, facing the audience: tiers of balconies, a chandelier, a red
+house curtain and a painted moonlit-lake backdrop behind you. Eight dancers (a principal couple and
+six corps de ballet) perform a 32-bar waltz all around you, about 70 seconds, on repeat:
+
+| Section | What happens |
+|---|---|
+| Entrée | Corps waltz (balancé) in a ring around you; principals do port de bras |
+| Adagio | Arabesques in canon; the male principal does pirouettes |
+| Allegro | Principals circle you in grand jetés; corps travel in chaînés turns |
+| Coda | Everyone pirouettes |
+| Révérence | The company bows to you |
+
+Two follow spots track the principals. The music is an original waltz synthesized in the browser
+(Web Audio). It starts when you tap **Put in headset**, because phones only allow sound after a tap.
+Look down for MUSIC, pause and restart.
+
+The dancers are original stylized figures made in code, not likenesses of real performers.
+
+# Oil Ride
 
 ## What it is
 

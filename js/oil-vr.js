@@ -16,6 +16,11 @@
 (function () {
   'use strict';
 
+  if (typeof AFRAME === 'undefined') {
+    window.oilVrError('The 3D library did not load. This browser may be too old: update Chrome and try again.');
+    return;
+  }
+
   var C = {
     up: '#3ddc84', down: '#ff5c5c', accent: '#f5a623', text: '#e8eef7',
     muted: '#8a97ab', panel: '#0f1724', panelHover: '#18263e'
@@ -357,7 +362,12 @@
       this.rig = document.getElementById('rig');
       this.marker = null;
       var self = this;
-      var start = function () { loadData().then(function (d) { self.setup(d); }); };
+      var start = function () {
+        loadData().then(function (d) { self.setup(d); }).catch(function (err) {
+          console.error(err);
+          window.oilVrError((err && (err.stack || err.message)) || String(err));
+        });
+      };
       if (this.el.hasLoaded) { start(); } else { this.el.addEventListener('loaded', start); }
     },
 
@@ -525,82 +535,4 @@
     }
   });
 
-  // Side-by-side stereo for phone headsets, without WebXR: each half of the screen
-  // shows one eye's view. Head tracking comes from the phone's motion sensors.
-  AFRAME.registerComponent('cardboard-stereo', {
-    schema: { enabled: { default: false }, eyeSep: { default: 0.064 } },
-    init: function () {
-      var self = this;
-      var setup = function () {
-        var r = self.el.renderer;
-        if (!r || r.__stereoWrapped) { return; }
-        r.__stereoWrapped = true;
-        var orig = r.render.bind(r);
-        var stereo = new THREE.StereoCamera();
-        stereo.aspect = 0.5;
-        var size = new THREE.Vector2();
-        r.render = function (scene, camera) {
-          if (!self.data.enabled || r.xr.isPresenting) { return orig(scene, camera); }
-          stereo.eyeSep = self.data.eyeSep;
-          if (scene.matrixWorldAutoUpdate) { scene.updateMatrixWorld(); }
-          if (camera.parent === null && camera.matrixWorldAutoUpdate) { camera.updateMatrixWorld(); }
-          stereo.update(camera);
-          r.getSize(size);
-          var hw = size.width / 2;
-          r.setScissorTest(true);
-          r.setScissor(0, 0, hw, size.height); r.setViewport(0, 0, hw, size.height);
-          orig(scene, stereo.cameraL);
-          r.setScissor(hw, 0, hw, size.height); r.setViewport(hw, 0, hw, size.height);
-          orig(scene, stereo.cameraR);
-          r.setScissorTest(false);
-          r.setViewport(0, 0, size.width, size.height);
-        };
-      };
-      if (this.el.renderer) { setup(); } else { this.el.addEventListener('renderstart', setup); }
-    }
-  });
-
-  // ------------------------------------------------------------ page UI
-
-  document.addEventListener('DOMContentLoaded', function () {
-    var scene = document.querySelector('a-scene');
-    var btnCardboard = document.getElementById('btn-cardboard');
-    var btnXR = document.getElementById('btn-webxr');
-    var wakeLock = null;
-
-    function setStereo(on) {
-      scene.setAttribute('cardboard-stereo', 'enabled', on);
-      document.body.classList.toggle('stereo', on);
-      setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 300);
-    }
-
-    btnCardboard.addEventListener('click', function () {
-      var el = document.documentElement;
-      var fs = el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : Promise.resolve();
-      Promise.resolve(fs).catch(function () {}).then(function () {
-        if (screen.orientation && screen.orientation.lock) {
-          screen.orientation.lock('landscape').catch(function () {});
-        }
-        if (navigator.wakeLock) {
-          navigator.wakeLock.request('screen').then(function (l) { wakeLock = l; }).catch(function () {});
-        }
-        setStereo(true);
-      });
-    });
-
-    // Leaving fullscreen (Android back gesture) leaves Cardboard mode.
-    document.addEventListener('fullscreenchange', function () {
-      if (!document.fullscreenElement) {
-        setStereo(false);
-        if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
-      }
-    });
-
-    if (navigator.xr && navigator.xr.isSessionSupported) {
-      navigator.xr.isSessionSupported('immersive-vr').then(function (ok) {
-        btnXR.hidden = !ok;
-      }).catch(function () {});
-    }
-    btnXR.addEventListener('click', function () { scene.enterVR(); });
-  });
 })();
