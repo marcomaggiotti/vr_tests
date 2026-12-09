@@ -5,8 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#0b0f17">
   <title>Oil Ride VR</title>
-  <script src="vendor/aframe.min.js"></script>
-  <script src="js/oil-vr.js"></script>
+  <script>
+    // Show start-up problems on the loading screen instead of hanging on it.
+    window.oilVrError = function (msg) {
+      var show = function () {
+        var el = document.getElementById('loading');
+        if (!el) { return; }
+        el.innerHTML = '<div style="max-width:30em;padding:24px;text-align:center">' +
+          '<p style="color:#ff5c5c;font-weight:700">Could not start the VR scene</p>' +
+          '<p style="color:#c5cfdd;font-size:15px;word-break:break-word"></p>' +
+          '<button onclick="location.reload()" style="font:600 16px system-ui;padding:12px 20px;' +
+          'border:0;border-radius:999px;background:#f5a623">Reload</button></div>';
+        el.querySelector('p + p').textContent = msg;
+      };
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', show); } else { show(); }
+    };
+    window.addEventListener('error', function (e) {
+      if (document.getElementById('loading')) { window.oilVrError((e.message || 'Script error') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')); }
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      if (document.getElementById('loading')) { window.oilVrError(String(e.reason && (e.reason.stack || e.reason.message) || e.reason)); }
+    });
+    setTimeout(function () {
+      if (document.getElementById('loading')) {
+        window.oilVrError('Still loading after 25 seconds. Check your connection, or reload. Browser: ' + navigator.userAgent);
+      }
+    }, 25000);
+  </script>
+  <!-- ?v= makes phones fetch the new file after each update instead of a cached older one. -->
+  <script src="vendor/aframe.min.js?v=1.8.0"></script>
+  <script src="js/oil-vr.js?v=3"></script>
   <style>
     html, body { margin: 0; background: #0b0f17; font-family: system-ui, Roboto, Arial, sans-serif; }
     #ui {

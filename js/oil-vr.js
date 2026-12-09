@@ -16,6 +16,24 @@
 (function () {
   'use strict';
 
+  if (typeof AFRAME === 'undefined') {
+    window.oilVrError('The 3D library did not load. This browser may be too old: update Chrome and try again.');
+    return;
+  }
+
+  // Older Chrome versions (before 99) have no roundRect on canvas.
+  if (!CanvasRenderingContext2D.prototype.roundRect) {
+    CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
+      this.moveTo(x + r, y);
+      this.arcTo(x + w, y, x + w, y + h, r);
+      this.arcTo(x + w, y + h, x, y + h, r);
+      this.arcTo(x, y + h, x, y, r);
+      this.arcTo(x, y, x + w, y, r);
+      this.closePath();
+    };
+  }
+
   var C = {
     up: '#3ddc84', down: '#ff5c5c', accent: '#f5a623', text: '#e8eef7',
     muted: '#8a97ab', panel: '#0f1724', panelHover: '#18263e'
@@ -357,7 +375,12 @@
       this.rig = document.getElementById('rig');
       this.marker = null;
       var self = this;
-      var start = function () { loadData().then(function (d) { self.setup(d); }); };
+      var start = function () {
+        loadData().then(function (d) { self.setup(d); }).catch(function (err) {
+          console.error(err);
+          window.oilVrError((err && (err.stack || err.message)) || String(err));
+        });
+      };
       if (this.el.hasLoaded) { start(); } else { this.el.addEventListener('loaded', start); }
     },
 
