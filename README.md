@@ -5,6 +5,26 @@ menu with two scenes:
 
 - **Oil Ride** (`oil.html`): ride along the crude oil price chart.
 - **Ballet Theatre** (`ballet.html`): stand on stage in an opera house while dancers perform around you.
+- **Ballet Class** (`class.html`): a guided beginner class you follow step by step.
+
+## Ballet Class
+
+Sixteen steps: welcome, the five positions of the feet, bras bas and the first, second and fifth
+positions of the arms, demi-plié, relevé, port de bras, retiré, arabesque and révérence.
+
+- **Copy the model** in front of you: she faces the same way as you, so her left is your left.
+  The **teacher** on your right faces you and mirrors you.
+- The **board** on your left shows each instruction and its counts. A **voice** reads it aloud
+  (the phone's built-in speech), and a soft tick marks each count.
+- The class moves on by itself (**AUTO**), so you never have to look down mid-position.
+  Switch to **STEP** to move on only when you look at ▶▶.
+- **Head checks:** a phone in a headset only knows where your head points, so it cannot check your
+  arms or feet. Where a position has a head direction ("look along your right hand", "look up"),
+  a glowing ring shows where to look, and the step is ticked ✓ once you hold your gaze there.
+- Controls are down to your right: ◀ back, ❚❚ pause, ▶▶ next, ⏮ restart, AUTO/STEP, VOICE/MUTE.
+
+Safety: clear the space around you and keep a chair nearby for balance. The headset hides the room,
+so move slowly, or follow on the phone screen without the headset.
 
 ## Ballet Theatre
 

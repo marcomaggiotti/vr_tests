@@ -13,6 +13,7 @@
     p.lead { color: #8a97ab; margin: 0 0 28px; line-height: 1.5; }
     .cards { display: grid; gap: 16px; }
     @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 900px) { main { max-width: 1060px; } .cards { grid-template-columns: 1fr 1fr 1fr; } }
     a.card { display: block; text-decoration: none; color: inherit; border-radius: 20px; padding: 22px;
       border: 1px solid rgba(255,255,255,.12); background: #0f1724; }
     a.card:active { transform: scale(.98); }
@@ -25,6 +26,10 @@
       radial-gradient(ellipse at 50% 0%, rgba(255,236,190,.85), transparent 55%),
       linear-gradient(90deg, #6d0d17 0 14%, transparent 14% 86%, #6d0d17 86%),
       linear-gradient(#1a0f18, #3a2414); }
+    .class .art { background:
+      radial-gradient(circle at 50% 38%, rgba(224,184,96,.9) 0 7%, transparent 7.5%),
+      radial-gradient(circle at 50% 38%, transparent 0 13%, rgba(255,255,255,.75) 13.5% 15%, transparent 15.5%),
+      linear-gradient(#20121a, #3a2414); }
     .card h2 { margin: 0 0 6px; font-size: 21px; }
     .card p { margin: 0; color: #8a97ab; line-height: 1.45; font-size: 15px; }
     .tip { margin-top: 28px; color: #8a97ab; font-size: 14px; line-height: 1.5; }
@@ -46,7 +51,15 @@
         <h2>Ballet Theatre</h2>
         <p>Stand on stage in an opera house while a company of dancers performs a waltz around you.</p>
       </a>
+      <a class="card class" href="class.html">
+        <div class="art"></div>
+        <h2>Ballet Class</h2>
+        <p>Follow a guided beginner class: the five positions of the feet and arms, plié, relevé,
+          port de bras, retiré and arabesque, with counts and a voice.</p>
+      </a>
     </div>
+    <p class="tip">For the class: clear the space around you and keep a chair nearby for balance.
+      The headset blocks your view of the room, so move slowly, or follow on the screen without it.</p>
     <p class="tip">To leave a scene, take the phone out of the mask and use the back gesture.</p>
   </main>
 </body>
